@@ -3,25 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Page</title>
+    <title>Glass Card</title>
+
     <style>
       :root {
-        --stroke-soft-200: #e5e5e5;
+        /* ================================
+           Colors & Tokens 
+           add related needed colors and tokens to tailwind css
+        ================================= */
+        --glass-bg: rgba(250, 250, 250, 0.85);
+
+        --stroke-soft-200: rgba(229, 229, 229, 0.9);
+
         --shadow-gray-shadow-6: rgba(23, 23, 23, 0.06);
+
+        --text-primary: #333333;
+
+        --highlight-white: rgba(255, 255, 255, 0.4);
       }
 
+      /* ================================
+         Page Layout no need this
+      ================================= */
       body {
         margin: 0;
         min-height: 100vh;
-        font-family:
-          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        display: flex;
-        align-items: center;
-        justify-content: center;
         overflow: hidden;
         position: relative;
 
-        background-color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+        /* Background Image */
+        background-color: #ffffff;
         background-image: url("کیف پول.png");
         background-repeat: no-repeat;
         background-position: center top;
@@ -29,39 +47,54 @@
         background-attachment: fixed;
       }
 
+      /* ================================
+         Glass Card
+      ================================= */
       .card {
+        /* Position */
+        position: absolute;
+        top: 150px;
+        left: 100px;
+
+        /* Size */
         width: 800px;
         height: 600px;
-
-        border-radius: 0 0 24px 24px;
-
-        /* Glass */
-        background: rgba(250, 250, 250, 0.85);
-        backdrop-filter: blur(4.5px);
-        -webkit-backdrop-filter: blur(4.5px);
-
-        /* Border */
-        border: 1px solid rgba(229, 229, 229, 0.9);
-
-        /* Shadow */
-        box-shadow:
-          0 4px 6px rgba(23, 23, 23, 0.06),
-          inset 0 1px 0 rgba(255, 255, 255, 0.4);
 
         /* Layout */
         display: flex;
         align-items: center;
         justify-content: center;
 
-        color: #333;
+        /* Typography */
+        color: var(--text-primary);
         font-size: 20px;
         font-weight: 600;
-        top: 150px;
-        left: 100px;
-        position: absolute;
+
+        /* Shape */
+        border-radius: 0 0 24px 24px;
+
+        /* Glass Effect */
+        background: var(--glass-bg);
+        backdrop-filter: blur(4.5px);
+        -webkit-backdrop-filter: blur(4.5px);
+
+        /* Border */
+        border: 1px solid var(--stroke-soft-200);
+
+        /* Shadows */
+        box-shadow:
+          0 4px 6px var(--shadow-gray-shadow-6),
+          inset 0 1px 0 var(--highlight-white);
       }
+      /* ================================
+         tailwind css class name
+         just renames tokens to tailwind css class name
+    
+         class="absolute left-[100px] top-[150px] flex h-[600px] w-[800px] items-center justify-center rounded-b-3xl border border-[--stroke-soft-200] bg-[--glass-bg] text-[20px] font-semibold text-[--text-primary] shadow-[0_4px_6px_var(--shadow-gray-shadow-6),inset_0_1px_0_rgba(255,255,255,0.4)] backdrop-blur-[4.5px]" 
+      ================================= */
     </style>
   </head>
+
   <body>
     <div class="card">test</div>
   </body>
